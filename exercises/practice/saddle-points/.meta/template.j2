@@ -1,0 +1,17 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- macro write_vars(case, name_map, multiline=[]) %}
+  {{ macros.write_var("matrix", case.given, True) }}
+  {%- if not case.expected %}
+  expected = [list: ]
+  {%- else %}
+  expected = [list:
+  {%- for item in case.expected | sort(attribute="row,column") %}
+    tree({{ item.row }}, {{ item.column }}){% if not loop.last %},{% endif %}
+  {%- endfor %}
+  ]
+  {%- endif %}
+{% endmacro -%}
+
+
+{{ macros.generic_suite(include_solution, cases, var_writer=write_vars) }}
