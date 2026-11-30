@@ -146,7 +146,7 @@ check "format exceptional ordinal numeral 62":
   format-message(name, number) is expected
 end
 
-check "format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12":
+check "format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12":
   name = "Ugo"
   number = 72
   expected = "Ugo, you are the 72nd customer we serve today. Thank you!"
@@ -162,7 +162,7 @@ check "format exceptional ordinal numeral 91 ending in st even though it is a mu
   format-message(name, number) is expected
 end
 
-check "format exceptional ordinal numeral 100":
+check "format non-exceptional ordinal numeral 100":
   name = "John"
   number = 100
   expected = "John, you are the 100th customer we serve today. Thank you!"
