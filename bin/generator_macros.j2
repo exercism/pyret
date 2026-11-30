@@ -3,29 +3,40 @@ use context starter2024
 {%- endmacro -%}
 
 
-{%- macro write_vars(case, name_map, multiline=[]) -%}
-  {%- for var, value in case.input.items() %}
-    {%- if var in multiline and "\n" in value %}
-  {{ name_map.get(var, var) | camel_to_kebab }} = ```
+{%- macro write_var(name, value, multiline) -%}
+  {%- if not multiline -%}
+  {{ name }} = {{ value | quote }}
+  {%- else -%}
+    {%- if value is string -%}
+	  {%- if "\n" in value -%}
+  {{ name }} = ```
 {{ value | replace("\\n", "\n") }}
 ```
-    {%- else %}
-  {{ name_map.get(var, var) | camel_to_kebab }} = {{ value | quote }}
-    {%- endif %}
-  {%- endfor %}
-  {%- if not case.expect_error %}
-    {%- if "expected" in multiline and case.expected is iterable and not case.expected is string and case.expected | length > 1 %}
-  expected = [list:
-      {%- for i in case.expected %}
+      {%- else -%}
+  {{name }} = {{ value | quote }}
+      {%- endif -%}
+    {%- elif value is mapping -%}
+    {%- elif value is sequence -%}
+  {{ name }} = [list:
+      {%- for i in value %}
     {{ i | quote }}{% if not loop.last %},{% endif %}
       {%- endfor %}
   ]
+    {%- else -%}
+    UNSUPPORTED MULTILINE VAR
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro -%}
 
-    {%- else %}
-  expected = {{ case.expected | quote }}
-    {%- endif %}
-  {%- endif %}
-  {%- if case.input or not case.expect_error %}{{ "\n" }}{% endif %}
+
+{%- macro write_vars(case, name_map, multiline=[]) -%}
+ {%- for var, value in case.input.items() %}
+  {{ write_var(name_map.get(var, var) | camel_to_kebab, value, var in multiline) }}
+ {%- endfor %}
+ {%- if not case.expect_error %}
+  {{ write_var("expected", case.expected, "expected" in multiline) }}
+ {%- endif %}
+ {%- if case.input or not case.expect_error %}{{ "\n" }}{% endif %}
 {%- endmacro -%}
 
 

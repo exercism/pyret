@@ -4,14 +4,17 @@ include file("pascals-triangle.arr")
 
 check "zero rows":
   count = 0
-  expected = [list: ]
+  expected = [list:
+  ]
 
   rows(count) is expected
 end
 
 check "single row":
   count = 1
-  expected = [list: [list: 1]]
+  expected = [list:
+    [list: 1]
+  ]
 
   rows(count) is expected
 end
