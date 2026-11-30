@@ -4,7 +4,9 @@ include file("diamond.arr")
 
 check "Degenerate case with a single 'A' row":
   letter = "A"
-  expected = [list: "A"]
+  expected = [list:
+    "A"
+  ]
 
   rows(letter) is expected
 end
