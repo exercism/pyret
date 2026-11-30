@@ -37,7 +37,7 @@ check "5 level nesting":
   flatten(input) is expected
 end
 
-check "6 level nesting":
+check "5 level nesting with multiple nested arrays":
   input = [list: 1, [list: 2, [list: [list: 3]], [list: 4, [list: [list: 5]]], 6, 7], 8]
   expected = [list: 1, 2, 3, 4, 5, 6, 7, 8]
 
@@ -65,7 +65,7 @@ check "consecutive null values in the middle of the array are omitted from the f
   flatten(input) is expected
 end
 
-check "6 level nested array with null values":
+check "4 level nested array with null values":
   input = [list: 0, 2, [list: [list: 2, 3], 8, [list: [list: 100]], nothing, [list: [list: nothing]]], -2]
   expected = [list: 0, 2, 2, 3, 8, 100, -2]
 
