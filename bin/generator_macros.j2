@@ -59,15 +59,19 @@ use context starter2024
 {%- endmacro %}
 
 
-{%- macro generic_test_case(case, description, func, name_map={}, var_writer=write_vars, multiline=[], result_check=check_result) -%}
+{%- macro generic_test_case(case, description, func, name_map={}, var_writer=write_vars, multiline=[], result_check=check_result, body_writer=None) -%}
 check {{ description | quote }}:
   {{- var_writer(case, name_map, multiline=multiline) }}
+  {%- if body_writer %}
+  {{ body_writer(func, case, name_map) }}
+  {%- else %}
   {{ call_func_with_vars(func, case, name_map) }} {{ result_check(case) }}
+  {%- endif %}
 end
 {%- endmacro %}
 
 
-{%- macro generic_suite(include, cases, func=None, name_map={}, func_map={}, var_writer=write_vars, multiline=[], result_check=check_result) -%}
+{%- macro generic_suite(include, cases, func=None, name_map={}, func_map={}, var_writer=write_vars, multiline=[], result_check=check_result, body_writer=None) -%}
 {{ header() }}
 
 {{ include }}
@@ -83,6 +87,7 @@ end
     var_writer=var_writer,
     multiline=multiline,
     result_check=result_check,
+    body_writer=body_writer,
   )
 }}
 {%- endfor %}
