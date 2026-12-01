@@ -1,0 +1,37 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- macro write_vars(case, name_map, multiline=[]) %}
+  capacity = {{ case.input.capacity }}{{ "\n" }}
+{%- endmacro -%}
+
+{#- Each test is a sequence of operations; a successful read is checked, then its buffer is used. #}
+{%- macro write_body(func, case, name_map) -%}
+  var buff = make-buffer(capacity)
+  {%- set ns = namespace(results=false, pending=false) %}
+  {%- for op in case.input.operations %}
+    {%- if ns.pending %}
+
+  buff := results.{1}
+    {%- elif op.operation == "read" or op.should_succeed == false %}
+{{ "" }}
+    {%- endif %}
+    {%- if op.operation == "read" %}
+      {%- if op.should_succeed %}
+  {% if not ns.results %}var {% endif %}results {% if ns.results %}:{% endif %}= buff.read()
+  results.{0} is {{ op.expected }}
+        {%- set ns.results = true %}
+      {%- else %}
+  buff.read() raises "empty buffer"
+      {%- endif %}
+    {%- elif op.operation == "write" and not op.should_succeed %}
+  buff.write({{ op.item }}) raises "full buffer"
+    {%- elif op.operation == "clear" %}
+  buff := buff.clear()
+    {%- else %}
+  buff := buff.{{ op.operation }}({{ op.item }})
+    {%- endif %}
+    {%- set ns.pending = op.operation == "read" and op.should_succeed %}
+  {%- endfor %}
+{%- endmacro -%}
+
+{{ macros.generic_suite(include_solution, cases, var_writer=write_vars, body_writer=write_body) }}
