@@ -1,0 +1,16 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- macro write_robot(robot) -%}
+  robot({{ robot.position.x }}, {{ robot.position.y }}, {{ robot.direction | quote }})
+{%- endmacro -%}
+
+{%- macro write_vars(case, name_map, multiline=[]) %}
+  r = {{ write_robot(case.input) }}
+  expected = {{ write_robot(case.expected) }}{{ "\n" }}
+{%- endmacro -%}
+
+{%- macro write_body(func, case, name_map) -%}
+  r{% if case.property == "move" %}.move({{ case.input.instructions | quote }}){% endif %} is expected
+{%- endmacro -%}
+
+{{ macros.generic_suite(include_solution, cases, var_writer=write_vars, body_writer=write_body) }}
