@@ -1,0 +1,19 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- macro write_vars(case, name_map, multiline=[]) -%}
+{%- endmacro -%}
+
+{%- macro write_body(func, case, name_map) -%}
+  account()
+  {%- for op in case.input.operations -%}
+    {%- if op.operation == "balance" -%}
+      .get-balance()
+    {%- elif op.amount is defined -%}
+      .{{ op.operation }}({{ op.amount }})
+    {%- else -%}
+      .{{ op.operation }}()
+    {%- endif -%}
+  {%- endfor %} {% if case.expect_error %}{{ macros.check_result(case) }}{% else %}is {{ case.expected }}{% endif %}
+{%- endmacro -%}
+
+{{ macros.generic_suite(include_solution, cases, var_writer=write_vars, body_writer=write_body) }}
