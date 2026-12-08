@@ -9,7 +9,7 @@ check "data is retained":
   binary-search-tree(node-values) is expected
 end
 
-check "smaller number at left node":
+check "insert data at proper node -> smaller number at left node":
   node-values = [list: 4, 2]
   expected = tree-node(4,
     tree-node(2, empty-tree, empty-tree),
@@ -18,7 +18,7 @@ check "smaller number at left node":
   binary-search-tree(node-values) is expected
 end
 
-check "same number at left node":
+check "insert data at proper node -> same number at left node":
   node-values = [list: 4, 4]
   expected = tree-node(4,
     tree-node(4, empty-tree, empty-tree),
@@ -27,7 +27,7 @@ check "same number at left node":
   binary-search-tree(node-values) is expected
 end
 
-check "greater number at right node":
+check "insert data at proper node -> greater number at right node":
   node-values = [list: 4, 5]
   expected = tree-node(4,
     empty-tree,
@@ -49,42 +49,37 @@ check "can create complex tree":
   binary-search-tree(node-values) is expected
 end
 
-check "can sort single number":
+check "can sort data -> can sort single number":
   node-values = [list: 2]
   expected = [list: 2]
 
-  tree = binary-search-tree(node-values)
-  tree.sorted-data() is expected
+  binary-search-tree(node-values).sorted-data() is expected
 end
 
-check "can sort if second number is smaller than first":
+check "can sort data -> can sort if second number is smaller than first":
   node-values = [list: 2, 1]
   expected = [list: 1, 2]
 
-  tree = binary-search-tree(node-values)
-  tree.sorted-data() is expected
+  binary-search-tree(node-values).sorted-data() is expected
 end
 
-check "can sort if second number is same as first":
+check "can sort data -> can sort if second number is same as first":
   node-values = [list: 2, 2]
   expected = [list: 2, 2]
 
-  tree = binary-search-tree(node-values)
-  tree.sorted-data() is expected
+  binary-search-tree(node-values).sorted-data() is expected
 end
 
-check "can sort if second number is greater than first":
+check "can sort data -> can sort if second number is greater than first":
   node-values = [list: 2, 3]
   expected = [list: 2, 3]
 
-  tree = binary-search-tree(node-values)
-  tree.sorted-data() is expected
+  binary-search-tree(node-values).sorted-data() is expected
 end
 
-check "can sort complex tree":
+check "can sort data -> can sort complex tree":
   node-values = [list: 2, 1, 3, 6, 7, 5]
   expected = [list: 1, 2, 3, 5, 6, 7]
 
-  tree = binary-search-tree(node-values)
-  tree.sorted-data() is expected
+  binary-search-tree(node-values).sorted-data() is expected
 end

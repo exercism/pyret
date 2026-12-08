@@ -1,33 +1,22 @@
-{%- macro call(case) -%}
-  {%- if case.property == "create" -%}
-    clock({{ case.input.hour }}, {{ case.input.minute }}).normalize().to-string()
-  {%- elif case.property in ["add", "subtract"] -%}
-    clock({{ case.input.hour }}, {{ case.input.minute }}).{{ case.property }}({{ case.input.value }}).to-string()
-  {%- elif case.property == "equal" -%}
-    clock({{ case.input.clock1.hour }}, {{ case.input.clock1.minute }})
-  {%- endif -%}
-{%- endmacro -%}
+{%- import "generator_macros.j2" as macros -%}
 
-{%- macro check(case) -%}
-  {%- if not case.expect_error -%}
-    {%- if case.property == "equal" -%}
-      {%- if case.expected -%}is {% else -%}is-not {% endif -%}
-      clock({{ case.input.clock2.hour }}, {{ case.input.clock2.minute }})
-    {%- else -%}
-      is {{ case.expected | quote }}
-    {%- endif -%}
+{%- macro write_vars(case, name_map, multiline=[]) -%}
+  {%- if case.property == "equal" %}
+  clock1 = clock({{ case.input.clock1.hour }}, {{ case.input.clock1.minute }})
+  clock2 = clock({{ case.input.clock2.hour }}, {{ case.input.clock2.minute }}){{ "\n" }}
   {%- else -%}
-    raises {{ case.expect_error_msg | quote }}
+    {{ macros.write_vars(case, name_map, multiline) }}
   {%- endif -%}
 {%- endmacro -%}
 
-use context starter2024
+{%- macro write_body(func, case, name_map) -%}
+  {%- if case.property == "create" -%}
+    clock(hour, minute).normalize().to-string() {{ macros.check_result(case) }}
+  {%- elif case.property == "equal" -%}
+    clock1 {% if case.expected %}is{% else %}is-not{% endif %} clock2
+  {%- else -%}
+    clock(hour, minute).{{ case.property }}(value).to-string() {{ macros.check_result(case) }}
+  {%- endif -%}
+{%- endmacro -%}
 
-{{ include_solution }}
-
-{%- for case in cases %}
-
-check {{ case.descriptions | join(" -> ") | quote }}:
-  {{ call(case) }} {{ check(case) }}
-end
-{%- endfor %}
+{{ macros.generic_suite(include_solution, cases, var_writer=write_vars, body_writer=write_body) }}
