@@ -1,0 +1,23 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- macro write_queen(queen) -%}
+  queen({{ queen.position.row }}, {{ queen.position.column }})
+{%- endmacro -%}
+
+{%- macro write_vars(case, name_map, multiline=[]) %}
+  {%- if case.property == "canAttack" %}
+  white-queen = {{ write_queen(case.input.white_queen) }}
+  black-queen = {{ write_queen(case.input.black_queen) }}
+  expected = {{ case.expected | quote }}{{ "\n" }}
+  {%- endif %}
+{%- endmacro -%}
+
+{%- macro write_body(func, case, name_map) -%}
+  {%- if case.property == "create" -%}
+  {{ write_queen(case.input.queen) }} {% if case.expect_error %}raises "" # matches any exception message{% else %}does-not-raise{% endif %}
+  {%- else -%}
+  white-queen.can-attack(black-queen) is expected
+  {%- endif -%}
+{%- endmacro -%}
+
+{{ macros.generic_suite(include_solution, cases, var_writer=write_vars, body_writer=write_body) }}

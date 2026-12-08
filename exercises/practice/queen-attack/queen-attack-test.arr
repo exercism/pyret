@@ -23,33 +23,65 @@ check "Test creation of Queens with valid and invalid positions -> queen must ha
 end
 
 check "Test the ability of one queen to attack another -> cannot attack":
-  queen(2, 4).can-attack(queen(6, 6)) is false
+  white-queen = queen(2, 4)
+  black-queen = queen(6, 6)
+  expected = false
+
+  white-queen.can-attack(black-queen) is expected
 end
 
 check "Test the ability of one queen to attack another -> can attack on same row":
-  queen(2, 4).can-attack(queen(2, 6)) is true
+  white-queen = queen(2, 4)
+  black-queen = queen(2, 6)
+  expected = true
+
+  white-queen.can-attack(black-queen) is expected
 end
 
 check "Test the ability of one queen to attack another -> can attack on same column":
-  queen(4, 5).can-attack(queen(2, 5)) is true
+  white-queen = queen(4, 5)
+  black-queen = queen(2, 5)
+  expected = true
+
+  white-queen.can-attack(black-queen) is expected
 end
 
 check "Test the ability of one queen to attack another -> can attack on first diagonal":
-  queen(2, 2).can-attack(queen(0, 4)) is true
+  white-queen = queen(2, 2)
+  black-queen = queen(0, 4)
+  expected = true
+
+  white-queen.can-attack(black-queen) is expected
 end
 
 check "Test the ability of one queen to attack another -> can attack on second diagonal":
-  queen(2, 2).can-attack(queen(3, 1)) is true
+  white-queen = queen(2, 2)
+  black-queen = queen(3, 1)
+  expected = true
+
+  white-queen.can-attack(black-queen) is expected
 end
 
 check "Test the ability of one queen to attack another -> can attack on third diagonal":
-  queen(2, 2).can-attack(queen(1, 1)) is true
+  white-queen = queen(2, 2)
+  black-queen = queen(1, 1)
+  expected = true
+
+  white-queen.can-attack(black-queen) is expected
 end
 
 check "Test the ability of one queen to attack another -> can attack on fourth diagonal":
-  queen(1, 7).can-attack(queen(0, 6)) is true
+  white-queen = queen(1, 7)
+  black-queen = queen(0, 6)
+  expected = true
+
+  white-queen.can-attack(black-queen) is expected
 end
 
 check "Test the ability of one queen to attack another -> cannot attack if falling diagonals are only the same when reflected across the longest falling diagonal":
-  queen(4, 1).can-attack(queen(2, 5)) is false
+  white-queen = queen(4, 1)
+  black-queen = queen(2, 5)
+  expected = false
+
+  white-queen.can-attack(black-queen) is expected
 end
