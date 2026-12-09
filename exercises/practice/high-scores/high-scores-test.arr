@@ -40,20 +40,20 @@ end
 check "Top 3 scores -> Personal top when there is a tie":
   scores = [list: 40, 20, 40, 30]
   expected = [list: 40, 40, 30]
-  
+
   high-scores(scores).personal-top-three() is expected
 end
 
 check "Top 3 scores -> Personal top when there are less than 3":
   scores = [list: 30, 70]
   expected = [list: 70, 30]
-  
+
   high-scores(scores).personal-top-three() is expected
 end
 
 check "Top 3 scores -> Personal top when there is only one":
   scores = [list: 40]
   expected = [list: 40]
-  
+
   high-scores(scores).personal-top-three() is expected
 end

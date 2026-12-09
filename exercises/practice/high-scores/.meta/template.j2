@@ -1,0 +1,7 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- macro write_body(func, case, name_map) -%}
+  high-scores(scores).{{ case.property_function }}{% if case.property != "scores" %}(){% endif %} {{ macros.check_result(case) }}
+{%- endmacro -%}
+
+{{ macros.generic_suite(include_solution, cases, body_writer=write_body) }}
