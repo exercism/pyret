@@ -23,14 +23,7 @@ check "Withdraw twice":
 end
 
 check "Can do multiple operations sequentially":
-  account()
-  ^ _.open()
-  ^ _.deposit(100)
-  ^ _.deposit(110)
-  ^ _.withdraw(200)
-  ^ _.deposit(60)
-  ^ _.withdraw(50)
-  ^ _.get-balance() is 20
+  account().open().deposit(100).deposit(110).withdraw(200).deposit(60).withdraw(50).get-balance() is 20
 end
 
 check "Cannot check balance of closed account":
