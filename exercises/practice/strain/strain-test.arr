@@ -51,22 +51,22 @@ check "keeps strings":
 end
 
 check "keeps lists":
-  input = [list: 
+  input = [list:
     [list: 1, 2, 3],
     [list: 5, 5, 5],
     [list: 5, 1, 2],
     [list: 2, 1, 2],
     [list: 1, 5, 2],
     [list: 2, 2, 1],
-    [list: 1, 2, 5]]
-
+    [list: 1, 2, 5]
+  ]
   predicate = lam(elt): elt.member(5) end
-
-  expected = [list: 
+  expected = [list:
     [list: 5, 5, 5],
     [list: 5, 1, 2],
     [list: 1, 5, 2],
-    [list: 1, 2, 5]]
+    [list: 1, 2, 5]
+  ]
 
   keep(input, predicate) is expected
 end
@@ -127,14 +127,14 @@ check "discards lists":
     [list: 2, 1, 2],
     [list: 1, 5, 2],
     [list: 2, 2, 1],
-    [list: 1, 2, 5]]
-
+    [list: 1, 2, 5]
+  ]
   predicate = lam(elt): elt.member(5) end
-
   expected = [list:
     [list: 1, 2, 3],
     [list: 2, 1, 2],
-    [list: 2, 2, 1]]
+    [list: 2, 2, 1]
+  ]
 
   discard(input, predicate) is expected
 end

@@ -1,0 +1,19 @@
+{%- import "generator_macros.j2" as macros -%}
+
+{%- set predicates = {
+  "fn(x) -> true": "lam(elt): true end",
+  "fn(x) -> false": "lam(elt): false end",
+  "fn(x) -> x % 2 == 1": "lam(elt): num-modulo(elt, 2) == 1 end",
+  "fn(x) -> x % 2 == 0": "lam(elt): num-modulo(elt, 2) == 0 end",
+  "fn(x) -> starts_with(x, 'z')": "lam(elt): string-char-at(elt, 0) ^ string-equal(_, \"z\") end",
+  "fn(x) -> contains(x, 5)": "lam(elt): elt.member(5) end",
+} -%}
+
+{%- macro write_vars(case, name_map, multiline=[]) %}
+  {%- set nested = case.input.list and case.input.list[0] is iterable and case.input.list[0] is not string %}
+  {{ macros.write_var("input", case.input.list, nested) }}
+  predicate = {{ predicates[case.input.predicate] }}
+  {{ macros.write_var("expected", case.expected, nested) }}{{ "\n" }}
+{%- endmacro -%}
+
+{{ macros.generic_suite(include_solution, cases, name_map={"list": "input"}, var_writer=write_vars) }}
