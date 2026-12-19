@@ -169,6 +169,13 @@ check "reverse the elements of the list -> non-empty even-length list":
   my-reverse(input) is expected
 end
 
+check "reverse the elements of the list -> non-empty odd-length list":
+  input = [list: 1, 3, 5, 7, 9, 11, 13]
+  expected = [list: 13, 11, 9, 7, 5, 3, 1]
+
+  my-reverse(input) is expected
+end
+
 check "reverse the elements of the list -> list of lists is not flattened":
   input = [list: [list: 1, 2], [list: 3], [list: ], [list: 4, 5, 6]]
   expected = [list: [list: 4, 5, 6], [list: ], [list: 3], [list: 1, 2]]
