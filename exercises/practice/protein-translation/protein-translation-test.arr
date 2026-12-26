@@ -191,7 +191,7 @@ check "Sequence of two non-STOP codons does not translate to a STOP codon":
   proteins(strand) is expected
 end
 
-check "Unknown amino acids, not part of a codon, can't translate":
+check "Unknown nucleotides, not part of a codon, can't translate":
   strand = "XYZ"
 
   proteins(strand) raises "Invalid codon"
