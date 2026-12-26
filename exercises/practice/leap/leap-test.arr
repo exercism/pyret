@@ -2,21 +2,21 @@ use context starter2024
 
 include file("leap.arr")
 
-check "year not divisible by 4 in common year":
+check "year not divisible by 4 is not a leap year":
   year = 2015
   expected = false
 
   leap(year) is expected
 end
 
-check "year divisible by 2, not divisible by 4 in common year":
+check "year divisible by 2, not divisible by 4 is not a leap year":
   year = 1970
   expected = false
 
   leap(year) is expected
 end
 
-check "year divisible by 4, not divisible by 100 in leap year":
+check "year divisible by 4, not divisible by 100 is a leap year":
   year = 1996
   expected = true
 
@@ -30,7 +30,7 @@ check "year divisible by 4 and 5 is still a leap year":
   leap(year) is expected
 end
 
-check "year divisible by 100, not divisible by 400 in common year":
+check "year divisible by 100, not divisible by 400 is not a leap year":
   year = 2100
   expected = false
 
@@ -44,7 +44,7 @@ check "year divisible by 100 but not by 3 is still not a leap year":
   leap(year) is expected
 end
 
-check "year divisible by 400 is leap year":
+check "year divisible by 400 is a leap year":
   year = 2000
   expected = true
 
@@ -58,7 +58,7 @@ check "year divisible by 400 but not by 125 is still a leap year":
   leap(year) is expected
 end
 
-check "year divisible by 200, not divisible by 400 in common year":
+check "year divisible by 200, not divisible by 400 is not a leap year":
   year = 1800
   expected = false
 
