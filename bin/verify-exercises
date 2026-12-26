@@ -59,11 +59,9 @@ done
 for practice_exercise_dir in ./exercises/practice/*/; do
     if [ -d $practice_exercise_dir ]; then
         exercise=$(basename "${practice_exercise_dir}")
-        if [ -f "$practice_exercise_dir/$exercise".arr ]; then
-            mv "$practice_exercise_dir/$exercise".arr "$practice_exercise_dir"/.meta/example.arr 
-            if [ -f "$practice_exercise_dir/$exercise".arr.bak ]; then
-                mv "$practice_exercise_dir/$exercise".arr.bak "$practice_exercise_dir/$exercise".arr
-            fi
+        if [ -f "$practice_exercise_dir/$exercise".arr.bak ]; then
+            mv "$practice_exercise_dir/$exercise".arr "$practice_exercise_dir"/.meta/example.arr
+            mv "$practice_exercise_dir/$exercise".arr.bak "$practice_exercise_dir/$exercise".arr
         fi     
     fi
 done
